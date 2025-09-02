@@ -3,6 +3,8 @@ import { auth } from "../firebase/config";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { logout } from "../app/feature/userSlice";
+import { db } from "../firebase/config";
+import { doc, updateDoc } from "firebase/firestore";
 
 export function useLogout() {
   const [isPending, setIsPending] = useState(false);
@@ -14,6 +16,9 @@ export function useLogout() {
     setError(null);
 
     try {
+      const userRef = doc(db, "users", auth.currentUser.uid);
+      await updateDoc(userRef, { online: false });
+
       await signOut(auth);
       dispatch(logout());
     } catch (err) {
@@ -32,7 +37,7 @@ export function useLogout() {
           message = "❗️Chiqishda xatolik yuz berdi.";
       }
       setError(message);
-      console.log(message);
+      console.log(message, err.message, err.code);
     } finally {
       setIsPending(false);
     }
