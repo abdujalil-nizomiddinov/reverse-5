@@ -6,7 +6,7 @@ export const useResetPassword = () => {
   const resetPassword = async (email) => {
     try {
       await sendPasswordResetEmail(auth, email, {
-        url: "http://localhost:5173/",
+        url: "https://reverse-5.vercel.app",
       });
       console.log("Success: Password reset email sent");
     } catch (err) {
